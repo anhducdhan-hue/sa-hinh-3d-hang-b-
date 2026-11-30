@@ -1,0 +1,11 @@
+{
+  "appId": "com.sahinh3d.hangb",
+  "appName": "Sa Hình 3D Hạng B",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#070b12"
+  }
+}

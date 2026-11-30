@@ -1,0 +1,16 @@
+{
+  "name": "sa-hinh-3d-hang-b",
+  "version": "1.0.0",
+  "description": "App 3D mô phỏng lái xe sa hình Hạng B (Số sàn & Số tự động)",
+  "private": true,
+  "scripts": {
+    "sync": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}
