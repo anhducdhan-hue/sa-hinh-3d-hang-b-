@@ -1,0 +1,54 @@
+name: Build APK Sa Hinh 3D Hang B
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Lay ma nguon
+        uses: actions/checkout@v4
+
+      - name: 2. Cai dat Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 3. Cai dat Java 17 (chuan Gradle Android)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: 4. Dong goi thu vien 3D offline (three.min.js) vao APK
+        run: |
+          curl -fsSL https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js -o www/three.min.js
+          ls -lh www/three.min.js
+
+      - name: 5. Cai dat Capacitor va tao project Android
+        run: |
+          npm install
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+
+      - name: 6. Khoa man hinh xoay ngang (Landscape) cho APK
+        run: |
+          python3 -c 'import pathlib; p=pathlib.Path("android/app/src/main/AndroidManifest.xml"); s=p.read_text(encoding="utf-8"); s=s.replace("<activity", "<activity android:screenOrientation=\"sensorLandscape\"", 1) if "screenOrientation" not in s else s; p.write_text(s, encoding="utf-8")'
+
+      - name: 7. Bien dich file APK (Debug)
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: 8. Xuat file APK de tai ve dien thoai
+        uses: actions/upload-artifact@v4
+        with:
+          name: SaHinh3D-HangB-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
